@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user (Client, Professional, or Admin)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["client", "professional", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "phoneNumber": { "type": "string" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "Professional": {
+      "title": "Professional",
+      "description": "Professional profile details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Reference to user uid" },
+        "bio": { "type": "string" },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "isVerified": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "skillsVideoUrl": { "type": "string" },
+        "portfolio": { "type": "array", "items": { "type": "string" } },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "availabilityStatus": { "type": "string", "enum": ["available", "busy", "away"] }
+      },
+      "required": ["userId", "categories"]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "A service order/contract",
+      "type": "object",
+      "properties": {
+        "clientId": { "type": "string" },
+        "professionalId": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "in_progress", "completed", "cancelled", "disputed"] },
+        "escrowStatus": { "type": "string", "enum": ["waiting_payment", "held", "released", "refunded"] },
+        "price": { "type": "number" },
+        "urgent": { "type": "boolean" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "lat": { "type": "number" },
+            "lng": { "type": "number" },
+            "address": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clientId", "description", "status", "price"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Individual user profiles"
+    },
+    "professionals/{userId}": {
+      "schema": "Professional",
+      "description": "Professional details for workers"
+    },
+    "services/{serviceId}": {
+      "schema": "ServiceRequest",
+      "description": "Service requests and contracts"
+    }
+  }
+}

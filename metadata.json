@@ -1,0 +1,6 @@
+{
+  "name": "PRONTO",
+  "description": "Marketplace de serviços on demand conectando problemas a soluções imediatas com segurança via escrow.",
+  "requestFramePermissions": ["camera", "geolocation"],
+  "majorCapabilities": []
+}
